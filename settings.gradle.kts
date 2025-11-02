@@ -21,4 +21,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "MatrixApp"
 include(":app")
- 
+include(":domain")
+include(":data")
+include(":presentation")
