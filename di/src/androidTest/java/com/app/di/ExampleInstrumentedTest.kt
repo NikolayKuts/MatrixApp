@@ -1,4 +1,4 @@
-package com.app.data
+package com.app.di
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -19,6 +19,6 @@ class ExampleInstrumentedTest {
     fun useAppContext() {
         // Context of the app under test.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("com.app.data.test", appContext.packageName)
+        assertEquals("com.app.di.test", appContext.packageName)
     }
 }

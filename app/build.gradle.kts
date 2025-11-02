@@ -6,13 +6,13 @@ plugins {
 android {
     namespace = "com.app.matrixapp"
     compileSdk {
-        version = release(36)
+        version = release(libs.versions.targetSdk.get().toInt())
     }
 
     defaultConfig {
         applicationId = "com.app.matrixapp"
-        minSdk = 26
-        targetSdk = 36
+        minSdk = libs.versions.minSdk.get().toInt()
+        targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 1
         versionName = "1.0"
 
@@ -33,12 +33,15 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
     kotlinOptions {
-        jvmTarget = "11"
+        jvmTarget = libs.versions.jvmTarget.get()
     }
 }
 
 dependencies {
 
     /** Modules **/
-    implementation(project(Modules.Presentation))
+    implementation(project(Modules.Di))
+
+    /** Koin **/
+    implementation(libs.koin.android)
 }

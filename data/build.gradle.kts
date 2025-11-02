@@ -38,4 +38,7 @@ dependencies {
 
     /** Modules **/
     implementation(project(Modules.Domain))
+
+    /** Koin **/
+    implementation(libs.koin.android)
 }
