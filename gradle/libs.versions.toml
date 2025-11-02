@@ -1,4 +1,9 @@
 [versions]
+# vatiables
+targetSdk = "36"
+minSdk = "26"
+jvmTarget = "11"
+
 agp = "8.13.0"
 kotlin = "2.0.21"
 coreKtx = "1.17.0"
