@@ -1,0 +1,22 @@
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+
+# Gradle
+.gradle/
+build/
+**/build/
+
+# NDK/External
+.externalNativeBuild/
+.cxx/
+
+# Android Studio
+captures/
+local.properties
+
+# Optional: Kotlin/JetBrains caches
+.kotlin/
