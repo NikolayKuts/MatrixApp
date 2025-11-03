@@ -1,9 +1,9 @@
-package com.app.data.local
+package com.app.domain.dataSources
 
 import com.app.domain.entities.TopApps
 import kotlinx.coroutines.flow.Flow
 
-interface ILocalAppsDataStore {
+interface ILocalAppsDataSource {
 
     fun fetchFreeApps(): Flow<TopApps>
 

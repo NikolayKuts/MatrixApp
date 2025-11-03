@@ -1,8 +1,8 @@
-package com.app.data.remote
+package com.app.domain.dataSources
 
 import com.app.domain.entities.TopApps
 
-interface IRemoteAppsDataStore {
+interface IRemoteAppsDataSource {
 
     suspend fun fetchFreeApps(): TopApps
 

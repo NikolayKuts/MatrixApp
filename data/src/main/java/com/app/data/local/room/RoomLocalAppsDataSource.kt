@@ -1,12 +1,12 @@
 package com.app.data.local.room
 
-import com.app.data.local.ILocalAppsDataStore
+import com.app.domain.dataSources.ILocalAppsDataSource
 import com.app.domain.entities.TopApps
 import kotlinx.coroutines.flow.Flow
 
-class RoomLocalAppsDataStore(
+class RoomLocalAppsDataSource(
     dataBase: RoomAppsStoreDatabase
-) : ILocalAppsDataStore {
+) : ILocalAppsDataSource {
 
     override fun fetchFreeApps(): Flow<TopApps> {
         TODO("Not yet implemented")

@@ -56,4 +56,7 @@ dependencies {
 
     /** Kotlin Serialization **/
     implementation(libs.kotlin.serialization)
+
+    /** Retrofit **/
+    implementation(libs.bundles.retrofit)
 }

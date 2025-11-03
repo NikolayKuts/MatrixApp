@@ -1,15 +1,15 @@
 package com.app.data
 
-import com.app.data.local.ILocalAppsDataStore
-import com.app.data.remote.IRemoteAppsDataStore
+import com.app.domain.dataSources.ILocalAppsDataSource
+import com.app.domain.dataSources.IRemoteAppsDataSource
 import com.app.domain.entities.TopApps
 import com.app.domain.repositories.IAppStoreRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.onStart
 
 class AppStoreRepository(
-    private val localAppDataStore: ILocalAppsDataStore,
-    private val remoteAppDataStore: IRemoteAppsDataStore,
+    private val localAppDataStore: ILocalAppsDataSource,
+    private val remoteAppDataStore: IRemoteAppsDataSource,
 ) : IAppStoreRepository {
 
     override fun fetchFreeApps(): Flow<TopApps> {
