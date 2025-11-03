@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ImageView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/buttonFavorite"
+    android:layout_width="32dp"
+    android:layout_height="32dp"
+    android:layout_margin="4dp"
+    android:background="@android:color/transparent"
+    android:contentDescription="@string/favorite_description"
+    app:srcCompat="@drawable/ic_favorite" />

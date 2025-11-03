@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.androidx.room)
+    alias(libs.plugins.ksp)
     alias(libs.plugins.kotlin.serialization)
 }
 
@@ -53,6 +54,7 @@ dependencies {
 
     /** Room **/
     implementation(libs.bundles.room)
+    ksp(libs.room.compiler)
 
     /** Kotlin Serialization **/
     implementation(libs.kotlin.serialization)

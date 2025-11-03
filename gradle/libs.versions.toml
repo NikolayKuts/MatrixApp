@@ -20,6 +20,7 @@ jetbrainsKotlinJvm = "2.2.21"
 koin = "4.1.1"
 # Room
 room = "2.8.3"
+ksp = "2.2.20-2.0.4"
 # Kotlin Serialization
 kotlinSerialization = "1.9.0"
 # Retrofit
@@ -27,6 +28,8 @@ retrofit = "3.0.0"
 okhttp = "5.3.0"
 # Navigation
 navVersion = "2.9.5"
+# Glide
+glied = "5.0.5"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -43,7 +46,7 @@ koin-android = { group = "io.insert-koin", name = "koin-android", version.ref = 
 # Room
 room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
 room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
-room-testing = { module = "androidx.room:room-testing", version.ref = "room" }
+room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 # Kotlin serialization
 kotlin-serialization = {group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinSerialization" }
 # Retrofit
@@ -54,12 +57,13 @@ okhttp-logging = { module = "com.squareup.okhttp3:logging-interceptor", version.
 # Navigation
 androidx-navigation-fragment-ktx = { module = "androidx.navigation:navigation-fragment-ktx", version.ref = "navVersion" }
 androidx-navigation-ui-ktx = { module = "androidx.navigation:navigation-ui-ktx", version.ref = "navVersion" }
+# Glide
+glide = { module = "com.github.bumptech.glide:glide", version.ref = "glied" }
 
 [bundles]
 room = [
     "room-runtime",
     "room-ktx",
-    "room-testing"
 ]
 retrofit = [
     "retrofit",
@@ -79,6 +83,7 @@ jetbrains-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "jetbrai
 android-library = { id = "com.android.library", version.ref = "agp" }
 # Room
 androidx-room = { id = "androidx.room", version.ref = "room" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 # Kotlin serialization
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 

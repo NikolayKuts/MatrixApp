@@ -8,29 +8,29 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.onStart
 
 class AppStoreRepository(
-    private val localAppDataStore: ILocalAppsDataSource,
-    private val remoteAppDataStore: IRemoteAppsDataSource,
+    private val localAppDataSource: ILocalAppsDataSource,
+    private val remoteAppDataSource: IRemoteAppsDataSource,
 ) : IAppStoreRepository {
 
     override fun fetchFreeApps(): Flow<TopApps> {
-        return localAppDataStore.fetchFreeApps()
+        return localAppDataSource.fetchFreeApps()
             .onStart { refreshFreeApps() }
     }
 
     override fun fetchPaidApps(): Flow<TopApps> {
-        return localAppDataStore.fetchPaidApps()
+        return localAppDataSource.fetchPaidApps()
             .onStart { refreshPaidApps() }
     }
 
     private suspend fun refreshFreeApps() {
-        val freeApps = remoteAppDataStore.fetchFreeApps()
+        val freeApps = remoteAppDataSource.fetchFreeApps()
 
-        localAppDataStore.replaceFreeApps(freeApps)
+        localAppDataSource.replaceFreeApps(freeApps)
     }
 
     private suspend fun refreshPaidApps() {
-        val paidApps = remoteAppDataStore.fetchPaidApps()
+        val paidApps = remoteAppDataSource.fetchPaidApps()
 
-        localAppDataStore.replacePaidApps(paidApps)
+        localAppDataSource.replacePaidApps(paidApps)
     }
 }

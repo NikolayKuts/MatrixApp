@@ -1,5 +1,6 @@
 package com.app.data.di
 
+import com.app.data.AppStoreRepository
 import com.app.domain.dataSources.ILocalAppsDataSource
 import com.app.data.local.room.RoomAppsStoreDatabase
 import com.app.data.local.room.RoomLocalAppsDataSource
@@ -7,6 +8,7 @@ import com.app.data.remote.IAppsService
 import com.app.domain.dataSources.IRemoteAppsDataSource
 import com.app.data.remote.retrofit.RetrofitRemoteAppsDataSource
 import com.app.data.remote.retrofit.RetrofitAppsService
+import com.app.domain.repositories.IAppStoreRepository
 import org.koin.dsl.module
 
 val dataModule = module {
@@ -16,9 +18,16 @@ val dataModule = module {
         RoomLocalAppsDataSource(dataBase = get())
     }
 
-    single<IAppsService> { RetrofitAppsService }
-
     single<IRemoteAppsDataSource> {
         RetrofitRemoteAppsDataSource(service = get())
+    }
+
+    single<IAppsService> { RetrofitAppsService }
+
+    single<IAppStoreRepository> {
+        AppStoreRepository(
+            localAppDataSource = get(),
+            remoteAppDataSource = get()
+        )
     }
 }

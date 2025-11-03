@@ -57,6 +57,9 @@ dependencies {
     /** Navigation **/
     implementation(libs.bundles.navigation)
 
+    /** Glide **/
+    implementation(libs.glide)
+
     /** Tests **/
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
