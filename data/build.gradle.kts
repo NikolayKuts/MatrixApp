@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.androidx.room)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -35,6 +37,10 @@ android {
             jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
         }
     }
+
+    room {
+        schemaDirectory("$projectDir/schemas")
+    }
 }
 
 dependencies {
@@ -44,4 +50,10 @@ dependencies {
 
     /** Koin **/
     implementation(libs.koin.android)
+
+    /** Room **/
+    implementation(libs.bundles.room)
+
+    /** Kotlin Serialization **/
+    implementation(libs.kotlin.serialization)
 }
