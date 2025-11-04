@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home">Home</string>
+    <string name="favorites">Favorites</string>
+    <string name="top_free_apps">Top Free Apps</string>
+    <string name="top_paid_apps">Top Paid Apps</string>
+    <string name="favorite_description">favorite</string>
+    <string name="app_icon">app icon</string>
+    <string name="favorite_apps">Favorite apps</string>
+</resources>
