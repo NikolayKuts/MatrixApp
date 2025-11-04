@@ -9,7 +9,7 @@
         android:id="@+id/text_favorites_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="favorite apps"
+        android:text="@string/favorite_apps"
         android:textSize="18sp"
         android:textStyle="bold"
         android:padding="16dp"

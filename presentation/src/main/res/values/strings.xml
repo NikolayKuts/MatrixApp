@@ -6,4 +6,5 @@
     <string name="top_paid_apps">Top Paid Apps</string>
     <string name="favorite_description">favorite</string>
     <string name="app_icon">app icon</string>
+    <string name="favorite_apps">Favorite apps</string>
 </resources>
