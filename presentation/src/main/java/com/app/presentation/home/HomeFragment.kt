@@ -8,6 +8,8 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.app.presentation.R
+import com.app.presentation.common.AppItemUi
+import com.app.presentation.common.AppsAdapter
 import com.app.presentation.databinding.FragmentHomeBinding
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -20,14 +22,15 @@ class HomeFragment : Fragment() {
 
     private val viewModel by viewModel<HomeViewModel>()
 
+    private val freeAppsAdapter = AppsAdapter(
+        layoutResId = R.layout.item_app_free,
+        onFavoriteClicked = { appItemUi -> onFavoriteIconClicked(appItemUi) }
+    )
 
-    private val freeAppsAdapter = TopFreeAppsAdapter { appItemUi ->
-        onFavoriteIconClicked(appItemUi)
-    }
-
-    private val paidAppsAdapter = TopPaidAppsAdapter { appItemUi ->
-        onFavoriteIconClicked(appItemUi)
-    }
+    private val paidAppsAdapter = AppsAdapter(
+        layoutResId = R.layout.item_app_paid,
+        onFavoriteClicked = { appItemUi -> onFavoriteIconClicked(appItemUi) }
+    )
 
     override fun onCreateView(
         inflater: LayoutInflater,

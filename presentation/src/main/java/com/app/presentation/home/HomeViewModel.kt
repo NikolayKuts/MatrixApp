@@ -7,7 +7,8 @@ import com.app.domain.useCases.FetchPaidAppsUseCase
 import com.app.domain.useCases.RefreshFreeAppsUseCase
 import com.app.domain.useCases.RefreshPaidAppsUseCase
 import com.app.domain.useCases.UpdateFavoriteStatusUseCase
-import com.app.presentation.home.AppItemUi.Companion.toUi
+import com.app.presentation.common.AppItemUi
+import com.app.presentation.common.AppItemUi.Companion.toUi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch

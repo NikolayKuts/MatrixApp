@@ -1,4 +1,4 @@
-package com.app.presentation.home
+package com.app.presentation.common
 
 import com.app.domain.entities.AppItem
 import com.app.domain.entities.AppType
