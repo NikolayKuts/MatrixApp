@@ -1,5 +1,6 @@
 package com.app.presentation.home
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.app.domain.useCases.FetchFreeAppsUseCase
@@ -9,6 +10,7 @@ import com.app.domain.useCases.RefreshPaidAppsUseCase
 import com.app.domain.useCases.UpdateFavoriteStatusUseCase
 import com.app.presentation.common.AppItemUi
 import com.app.presentation.common.AppItemUi.Companion.toUi
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
@@ -43,7 +45,7 @@ class HomeViewModel(
     }
 
     private fun observeApps() {
-        viewModelScope.launch {
+        viewModelScope.launch() {
             fetchFreeAppsUseCase.invoke()
                 .combine(fetchPaidAppsUseCase.invoke()) { freeTopApps, paidTopApps ->
                     val freeAppsUi = freeTopApps.apps.map { it.toUi(type = it.type) }
@@ -66,7 +68,11 @@ class HomeViewModel(
     }
 
     private fun launchRefreshInParallel() {
-        viewModelScope.launch {
+        val handle = CoroutineExceptionHandler { _, throwable ->
+            Log.e("TAG", "launchRefreshInParallel: exception: $throwable")
+        }
+
+        viewModelScope.launch(handle) {
             refreshFreeAppsUseCase.invoke()
             refreshPaidAppsUseCase.invoke()
         }
