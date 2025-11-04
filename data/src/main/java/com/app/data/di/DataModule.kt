@@ -11,6 +11,8 @@ import com.app.domain.dataSources.IRemoteAppsDataSource
 import com.app.domain.repositories.IAppStoreRepository
 import com.app.domain.useCases.FetchFreeAppsUseCase
 import com.app.domain.useCases.FetchPaidAppsUseCase
+import com.app.domain.useCases.RefreshFreeAppsUseCase
+import com.app.domain.useCases.RefreshPaidAppsUseCase
 import com.app.domain.useCases.UpdateFavoriteStatusUseCase
 import org.koin.dsl.module
 
@@ -39,4 +41,8 @@ val dataModule = module {
     factory { FetchPaidAppsUseCase(appStoreRepository = get()) }
 
     factory { UpdateFavoriteStatusUseCase(appStoreRepository = get()) }
+
+    factory { RefreshFreeAppsUseCase(appStoreRepository = get()) }
+
+    factory { RefreshPaidAppsUseCase(appStoreRepository = get()) }
 }

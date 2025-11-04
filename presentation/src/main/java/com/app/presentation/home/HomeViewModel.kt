@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.app.domain.useCases.FetchFreeAppsUseCase
 import com.app.domain.useCases.FetchPaidAppsUseCase
+import com.app.domain.useCases.RefreshFreeAppsUseCase
+import com.app.domain.useCases.RefreshPaidAppsUseCase
 import com.app.domain.useCases.UpdateFavoriteStatusUseCase
 import com.app.presentation.home.AppItemUi.Companion.toUi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -13,9 +15,11 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 class HomeViewModel(
-    val fetchFreeAppsUseCase: FetchFreeAppsUseCase,
-    val fetchPaidAppsUseCase: FetchPaidAppsUseCase,
-    val updateFavoriteStatusUseCase: UpdateFavoriteStatusUseCase,
+    private val fetchFreeAppsUseCase: FetchFreeAppsUseCase,
+    private val fetchPaidAppsUseCase: FetchPaidAppsUseCase,
+    private val updateFavoriteStatusUseCase: UpdateFavoriteStatusUseCase,
+    private val refreshFreeAppsUseCase: RefreshFreeAppsUseCase,
+    private val refreshPaidAppsUseCase: RefreshPaidAppsUseCase,
 ) : ViewModel() {
 
     private val mutableUiState = MutableStateFlow(value = HomeAppsUiState(isLoading = true))
@@ -23,6 +27,7 @@ class HomeViewModel(
 
     init {
         observeApps()
+        launchRefreshInParallel()
     }
 
     fun onFavoriteClicked(appItemUi: AppItemUi) {
@@ -56,6 +61,13 @@ class HomeViewModel(
                 }.collect { state ->
                     mutableUiState.value = state
                 }
+        }
+    }
+
+    private fun launchRefreshInParallel() {
+        viewModelScope.launch {
+            refreshFreeAppsUseCase.invoke()
+            refreshPaidAppsUseCase.invoke()
         }
     }
 }

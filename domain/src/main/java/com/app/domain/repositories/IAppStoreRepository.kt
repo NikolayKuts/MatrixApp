@@ -10,4 +10,8 @@ interface IAppStoreRepository {
     fun fetchPaidApps(): Flow<TopApps>
 
     suspend fun updateFavoriteStatus(appId: String, isFavorite: Boolean)
+
+    suspend fun refreshFreeApps()
+
+    suspend fun refreshPaidApps()
 }

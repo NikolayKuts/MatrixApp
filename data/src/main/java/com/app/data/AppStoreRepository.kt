@@ -8,7 +8,6 @@ import com.app.domain.entities.TopApps
 import com.app.domain.repositories.IAppStoreRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.withContext
 
 class AppStoreRepository(
@@ -18,12 +17,10 @@ class AppStoreRepository(
 
     override fun fetchFreeApps(): Flow<TopApps> {
         return localAppDataSource.fetchFreeApps()
-            .onStart { refreshFreeApps() }
     }
 
     override fun fetchPaidApps(): Flow<TopApps> {
         return localAppDataSource.fetchPaidApps()
-            .onStart { refreshPaidApps() }
     }
 
     override suspend fun updateFavoriteStatus(appId: String, isFavorite: Boolean) {
@@ -32,10 +29,10 @@ class AppStoreRepository(
         }
     }
 
-    private suspend fun refreshFreeApps() {
+    override suspend fun refreshFreeApps() {
         withContext(Dispatchers.IO) {
             val remoteFreeTopApps = remoteAppDataSource.fetchFreeApps()
-            val localFavoriteIds: Set<String> = localAppDataSource.getFavoriteIds(type = AppType.Free)
+            val localFavoriteIds = localAppDataSource.getFavoriteIds(type = AppType.Free)
             val mergedApps = remoteFreeTopApps.applyLocalFavorites(localFavoriteIds)
             val mergedTopApps = remoteFreeTopApps.copy(apps = mergedApps)
 
@@ -43,10 +40,10 @@ class AppStoreRepository(
         }
     }
 
-    private suspend fun refreshPaidApps() {
+    override suspend fun refreshPaidApps() {
         withContext(Dispatchers.IO) {
             val remotePaidTopApps = remoteAppDataSource.fetchPaidApps()
-            val localFavoriteIds: Set<String> = localAppDataSource.getFavoriteIds(type = AppType.Paid)
+            val localFavoriteIds = localAppDataSource.getFavoriteIds(type = AppType.Paid)
             val mergedApps = remotePaidTopApps.applyLocalFavorites(localFavoriteIds)
             val mergedTopApps = remotePaidTopApps.copy(apps = mergedApps)
 

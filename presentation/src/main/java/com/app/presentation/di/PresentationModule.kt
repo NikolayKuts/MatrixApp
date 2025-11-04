@@ -10,7 +10,9 @@ val presentationModule = module {
         HomeViewModel(
             fetchFreeAppsUseCase = get(),
             fetchPaidAppsUseCase = get(),
-            updateFavoriteStatusUseCase = get()
+            updateFavoriteStatusUseCase = get(),
+            refreshFreeAppsUseCase = get(),
+            refreshPaidAppsUseCase = get()
         )
     }
 }
