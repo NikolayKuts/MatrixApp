@@ -1,24 +1,20 @@
 package com.app.presentation.home
 
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
-import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.app.presentation.R
 import com.app.presentation.common.AppItemUi
 import com.app.presentation.common.AppsAdapter
+import com.app.presentation.common.BaseFragment
 import com.app.presentation.databinding.FragmentHomeBinding
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-class HomeFragment : Fragment() {
-
-    private var _viewBinding: FragmentHomeBinding? = null
-    private val viewBinding: FragmentHomeBinding
-        get() = requireNotNull(_viewBinding)
+class HomeFragment : BaseFragment<FragmentHomeBinding>(
+    bindingInflater = FragmentHomeBinding::inflate
+) {
 
     private val viewModel by viewModel<HomeViewModel>()
 
@@ -32,32 +28,16 @@ class HomeFragment : Fragment() {
         onFavoriteClicked = { appItemUi -> onFavoriteIconClicked(appItemUi) }
     )
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?,
-    ): View? = inflater.inflate(
-        R.layout.fragment_home,
-        container,
-        false
-    )
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        _viewBinding = FragmentHomeBinding.bind(view)
 
         setupFreeAppsRecyclerView()
         setupPaidAppsRecyclerView()
         observeViewModel()
     }
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _viewBinding = null
-    }
-
     private fun setupFreeAppsRecyclerView() {
-        viewBinding.recyclerFree.apply {
+        binding.recyclerFree.apply {
             layoutManager = LinearLayoutManager(
                 requireContext(),
                 LinearLayoutManager.HORIZONTAL,
@@ -68,7 +48,7 @@ class HomeFragment : Fragment() {
     }
 
     private fun setupPaidAppsRecyclerView() {
-        viewBinding.recyclerPaid.apply {
+        binding.recyclerPaid.apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = paidAppsAdapter
         }
