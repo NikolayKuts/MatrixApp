@@ -1,8 +1,8 @@
 package com.app.data.remote.retrofit
 
 import com.app.data.remote.IAppsService
-import com.app.domain.dataSources.IRemoteAppsDataSource
 import com.app.data.remote.toDomainEntities
+import com.app.domain.dataSources.IRemoteAppsDataSource
 import com.app.domain.entities.AppType
 import com.app.domain.entities.TopApps
 

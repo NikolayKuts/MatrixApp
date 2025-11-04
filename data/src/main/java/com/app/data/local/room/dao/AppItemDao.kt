@@ -15,6 +15,9 @@ interface AppItemDao {
     @Query("SELECT * FROM app_items WHERE type = :type ORDER BY name")
     fun observeByType(type: AppType): Flow<List<RoomAppItem>>
 
+    @Query("SELECT id FROM app_items WHERE isFavorite = 1 AND type = :type")
+    suspend fun getFavoriteIds(type: AppType): List<String>
+
     @Query("DELETE FROM app_items")
     suspend fun clearAll()
 }

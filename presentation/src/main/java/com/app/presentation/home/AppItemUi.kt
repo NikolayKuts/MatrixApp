@@ -6,7 +6,6 @@ import com.app.domain.entities.AppType
 data class AppItemUi(
     val id: String,
     val name: String,
-    val artistName: String,
     val artworkUrl100: String,
     val isFavorite: Boolean,
     val type: AppType
@@ -17,9 +16,8 @@ data class AppItemUi(
         fun AppItem.toUi(type: AppType): AppItemUi = AppItemUi(
             id = id,
             name = name,
-            artistName = artistName,
             artworkUrl100 = artworkUrl100,
-            isFavorite = false,
+            isFavorite = isFavorite,
             type = type
         )
     }

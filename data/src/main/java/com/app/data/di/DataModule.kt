@@ -1,14 +1,17 @@
 package com.app.data.di
 
 import com.app.data.AppStoreRepository
-import com.app.domain.dataSources.ILocalAppsDataSource
 import com.app.data.local.room.RoomAppsStoreDatabase
 import com.app.data.local.room.RoomLocalAppsDataSource
 import com.app.data.remote.IAppsService
-import com.app.domain.dataSources.IRemoteAppsDataSource
-import com.app.data.remote.retrofit.RetrofitRemoteAppsDataSource
 import com.app.data.remote.retrofit.RetrofitAppsService
+import com.app.data.remote.retrofit.RetrofitRemoteAppsDataSource
+import com.app.domain.dataSources.ILocalAppsDataSource
+import com.app.domain.dataSources.IRemoteAppsDataSource
 import com.app.domain.repositories.IAppStoreRepository
+import com.app.domain.useCases.FetchFreeAppsUseCase
+import com.app.domain.useCases.FetchPaidAppsUseCase
+import com.app.domain.useCases.UpdateFavoriteStatusUseCase
 import org.koin.dsl.module
 
 val dataModule = module {
@@ -30,4 +33,10 @@ val dataModule = module {
             remoteAppDataSource = get()
         )
     }
+
+    factory { FetchFreeAppsUseCase(appStoreRepository = get()) }
+
+    factory { FetchPaidAppsUseCase(appStoreRepository = get()) }
+
+    factory { UpdateFavoriteStatusUseCase(appStoreRepository = get()) }
 }

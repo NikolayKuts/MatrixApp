@@ -1,4 +1,14 @@
 package com.app.domain.useCases
 
-class FetchPaidAppsUseCase {
+import com.app.domain.entities.TopApps
+import com.app.domain.repositories.IAppStoreRepository
+import kotlinx.coroutines.flow.Flow
+
+class FetchPaidAppsUseCase(
+    private val appStoreRepository: IAppStoreRepository,
+) {
+
+    operator fun invoke(): Flow<TopApps> {
+        return appStoreRepository.fetchPaidApps()
+    }
 }

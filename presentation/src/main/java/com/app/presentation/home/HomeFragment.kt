@@ -75,12 +75,6 @@ class HomeFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.uiState.collect { state ->
                 freeAppsAdapter.submitList(state.freeApps)
-            }
-
-        }
-
-        viewLifecycleOwner.lifecycleScope.launch {
-            viewModel.uiState.collect { state ->
                 paidAppsAdapter.submitList(state.paidApps)
             }
         }

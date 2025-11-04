@@ -8,8 +8,9 @@ val presentationModule = module {
 
     viewModel {
         HomeViewModel(
-            appStoreRepository = get(),
-            remoteAppsDataSource = get()
+            fetchFreeAppsUseCase = get(),
+            fetchPaidAppsUseCase = get(),
+            updateFavoriteStatusUseCase = get()
         )
     }
 }

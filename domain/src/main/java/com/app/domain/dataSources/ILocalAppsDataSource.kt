@@ -1,5 +1,6 @@
 package com.app.domain.dataSources
 
+import com.app.domain.entities.AppType
 import com.app.domain.entities.TopApps
 import kotlinx.coroutines.flow.Flow
 
@@ -12,4 +13,8 @@ interface ILocalAppsDataSource {
     suspend fun replaceFreeApps(value: TopApps)
 
     suspend fun replacePaidApps(value: TopApps)
+
+    suspend fun updateFavorite(appId: String, isFavorite: Boolean)
+
+    suspend fun getFavoriteIds(type: AppType): Set<String>
 }

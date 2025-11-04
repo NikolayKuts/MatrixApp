@@ -41,6 +41,6 @@ object RetrofitAppsService : IAppsService {
         .build()
 
     private fun getLoggingInterceptor(): HttpLoggingInterceptor = HttpLoggingInterceptor().apply {
-        level = HttpLoggingInterceptor.Level.BASIC
+        level = HttpLoggingInterceptor.Level.BODY
     }
 }
